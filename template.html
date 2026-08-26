@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>稟議 [管理番号] ｜ [件名]</title>
+  <link rel="stylesheet" href="base.css">
+</head>
+<body>
+<main class="sheet">
+  <header class="masthead reveal">
+    <div>
+      <div class="kicker">Ringi / 稟議書</div>
+      <h1>[件名]</h1>
+    </div>
+    <div class="meta">[管理番号]<br>起票 [YYYY-MM-DD] ｜ 期限 [YYYY-MM-DD]<br>起票者: [氏名または役割] ｜ 種別: [支出・契約など]</div>
+  </header>
+
+  <section class="reveal">
+    <h2>1. 承認してほしい事項</h2>
+    <p class="lead">「[対象]を[条件]で[実施する]ことを承認してください」を1行で記載します。</p>
+  </section>
+
+  <section class="reveal">
+    <h2>2. 前提知識（初見のための解説）</h2>
+    <p>判断に必要な用語、背景、これまでの経緯を3〜6行で記載します。専門用語には短い説明を添えます。</p>
+  </section>
+
+  <section class="reveal">
+    <h2>3. 要点（何を・なぜ）</h2>
+    <p class="lead">何を、なぜ、どの規模で行うかを2行程度で記載します。</p>
+    <div class="grid">
+      <div class="stat"><b>[金額]</b><span>初期費用または契約規模</span></div>
+      <div class="stat"><b>[効果]</b><span>期待する成果</span></div>
+      <div class="stat"><b>[期間]</b><span>実施・評価の期間</span></div>
+    </div>
+    <div class="note-box"><b>補足</b> 必要であれば、実施範囲や前提条件を記載します。</div>
+  </section>
+
+  <section class="reveal">
+    <h2>4. 比較検討（選択肢 × 評価軸）</h2>
+    <div class="table-scroll">
+      <table class="small wrap">
+        <caption>候補を同じ評価軸で比較</caption>
+        <thead>
+          <tr><th scope="col">評価軸</th><th scope="col" class="rec-col">案1（推奨）</th><th scope="col">案2</th><th scope="col">案3</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">費用</th><td class="rec-col">[記載]</td><td>[記載]</td><td>[記載]</td></tr>
+          <tr><th scope="row">必要な時間</th><td class="rec-col">[記載]</td><td>[記載]</td><td>[記載]</td></tr>
+          <tr><th scope="row">効果</th><td class="rec-col">[記載]</td><td>[記載]</td><td>[記載]</td></tr>
+          <tr><th scope="row">リスク</th><td class="rec-col">[記載]</td><td>[記載]</td><td>[記載]</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>5. 推奨と決定理由</h2>
+    <div class="options">
+      <div class="rec"><h3>推奨案</h3><p>[内容]</p><p class="reason">[この案を推奨する根拠]</p></div>
+      <div><h3>代替案</h3><p>[内容]</p><p class="reason">[長所と短所]</p></div>
+      <div><h3>見送り案</h3><p>[内容]</p><p class="reason">[見送る理由]</p></div>
+    </div>
+    <div class="ask-box"><b>承認者が記録すること</b> 採用案と、最終的にその案を選んだ理由を記載してください。</div>
+  </section>
+
+  <section class="reveal">
+    <h2>6. 費用・やらない場合</h2>
+    <p><b>費用:</b> [初期費用、継続費用、解約条件、必要な作業時間]</p>
+    <p><b>やらない場合:</b> [現状維持で発生する影響や失う機会]</p>
+    <p><b>主なリスク:</b> [想定リスクと、その軽減策]</p>
+  </section>
+
+  <section>
+    <h2>承認欄</h2>
+    <div class="approval">
+      <div><span>起票者</span><span class="byline">[氏名または役割] [YYYY-MM-DD]</span></div>
+      <div><span>確認者所見</span><span class="byline">[確認済み / 差し戻し・理由]</span></div>
+      <div><span>承認者の判断・理由</span><span class="hanko">承認</span></div>
+    </div>
+    <p class="byline">決定日: [YYYY-MM-DD] ｜ 決定理由: [承認者の言葉で記録]</p>
+  </section>
+
+  <footer class="foot">Ringi Template ｜ Author: {{AUTHOR}}</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">テンプレートから配布用ファイルを作る流れ</title>
+  <desc id="desc">テンプレートを複製して六節を埋め、コマンドで単一HTMLとPDFを作る流れ</desc>
+  <defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1a17"/></marker></defs>
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <text x="600" y="72" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="36" font-weight="700" fill="#1b1a17">複製 → 記入 → 配布用にまとめる</text>
+  <rect x="55" y="170" width="230" height="170" rx="18" fill="#ffffff" stroke="#1b1a17" stroke-width="4"/>
+  <text x="170" y="225" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="23" font-weight="700" fill="#1b1a17">template.html</text>
+  <text x="170" y="275" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="20" fill="#1b1a17">作業用の名前で</text>
+  <text x="170" y="307" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="20" fill="#1b1a17">複製する</text>
+  <path d="M285 255 H355" fill="#ffffff" stroke="#1b1a17" stroke-width="5" marker-end="url(#arrow)"/>
+  <rect x="370" y="170" width="230" height="170" rx="18" fill="#ffffff" stroke="#1b1a17" stroke-width="4"/>
+  <text x="485" y="225" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="24" font-weight="700" fill="#1b1a17">6節を埋める</text>
+  <text x="485" y="275" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="19" fill="#1b1a17">角括弧の文字を</text>
+  <text x="485" y="307" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="19" fill="#1b1a17">置き換える</text>
+  <path d="M600 255 H670" fill="#ffffff" stroke="#1b1a17" stroke-width="5" marker-end="url(#arrow)"/>
+  <rect x="685" y="145" width="450" height="220" rx="18" fill="#ffffff" stroke="#c8301e" stroke-width="5"/>
+  <text x="910" y="205" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="22" font-weight="700" fill="#c8301e">bash build.sh examples/sample.html</text>
+  <line x1="740" y1="235" x2="1080" y2="235" stroke="#1b1a17" stroke-width="3"/>
+  <text x="785" y="285" font-family="Hiragino Sans, sans-serif" font-size="20" fill="#1b1a17">必ず：sample.dist.html</text>
+  <text x="785" y="325" font-family="Hiragino Sans, sans-serif" font-size="20" fill="#1b1a17">Chromeがあれば：sample.pdf</text>
+  <rect x="170" y="440" width="860" height="130" rx="18" fill="#ffffff" stroke="#1b1a17" stroke-width="3"/>
+  <text x="600" y="485" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="20" font-weight="700" fill="#1b1a17">Chromeの場所を指定するとき</text>
+  <text x="600" y="535" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="20" fill="#c8301e">CHROME="/path/to/chrome" bash build.sh examples/sample.html</text>
+  <text x="600" y="625" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="19" fill="#1b1a17">単一HTMLにはCSSとローカル画像が入る・Google Fontsの&lt;link&gt;は残る</text>
+</svg>

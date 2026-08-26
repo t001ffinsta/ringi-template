@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>稟議紙面ジェネレータ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="generator.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <p class="eyebrow">Ringi / 稟議書</p>
+    <h1>稟議紙面ジェネレータ</h1>
+    <p>入力内容はこのブラウザ内だけで処理され、自動的に下書き保存されます。</p>
+  </header>
+
+  <main class="workspace">
+    <form id="ringi-form" class="editor">
+      <fieldset>
+        <legend>見出しメタ</legend>
+        <div class="form-grid">
+          <label class="wide" for="subject">件名
+            <input id="subject" name="subject" required autocomplete="off" value="新規施策の実施について">
+          </label>
+          <label for="number">番号
+            <input id="number" name="number" autocomplete="off" placeholder="R-2026-001">
+          </label>
+          <label for="createdDate">起票日
+            <input id="createdDate" name="createdDate" type="date">
+          </label>
+          <label for="deadline">期限
+            <input id="deadline" name="deadline" type="date">
+          </label>
+          <label for="author">起票者
+            <input id="author" name="author" autocomplete="name" placeholder="氏名または役割">
+          </label>
+          <label for="documentType">種別
+            <input id="documentType" name="documentType" autocomplete="off" placeholder="支出・契約など">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>1. 承認してほしい事項</legend>
+        <label for="approvalRequest">承認事項（1行）
+          <input id="approvalRequest" name="approvalRequest" autocomplete="off" placeholder="○○を条件△△で実施することを承認してください">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. 前提知識</legend>
+        <label for="background">初見の人向けの背景・用語・経緯
+          <textarea id="background" name="background" rows="5"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. 要点（何を・なぜ）</legend>
+        <label for="summary">実施内容と目的
+          <textarea id="summary" name="summary" rows="3"></textarea>
+        </label>
+        <div class="form-grid">
+          <label for="amount">金額・規模
+            <input id="amount" name="amount" autocomplete="off">
+          </label>
+          <label for="effect">期待効果
+            <input id="effect" name="effect" autocomplete="off">
+          </label>
+          <label for="period">実施・評価期間
+            <input id="period" name="period" autocomplete="off">
+          </label>
+          <label class="wide" for="note">補足・前提条件
+            <textarea id="note" name="note" rows="2"></textarea>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. 比較検討</legend>
+        <p class="help">選択肢は左から最大4案、評価軸は最大6項目です。空欄の行・列は紙面に出ません。最初の案が推奨列です。</p>
+        <div class="comparison-input" role="group" aria-label="選択肢と評価軸の比較入力">
+          <table>
+            <caption>比較表の入力</caption>
+            <thead>
+              <tr>
+                <th scope="col">評価軸</th>
+                <th scope="col"><label for="option0">案1（推奨）</label><input id="option0" name="option0" value="推奨案"></th>
+                <th scope="col"><label for="option1">案2</label><input id="option1" name="option1" value="代替案"></th>
+                <th scope="col"><label for="option2">案3</label><input id="option2" name="option2" value="見送り案"></th>
+                <th scope="col"><label for="option3">案4</label><input id="option3" name="option3"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><label for="axis0">軸1</label><input id="axis0" name="axis0" value="費用"></th>
+                <td><label class="sr-only" for="cell0-0">費用 × 案1</label><textarea id="cell0-0" name="cell0-0" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell0-1">費用 × 案2</label><textarea id="cell0-1" name="cell0-1" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell0-2">費用 × 案3</label><textarea id="cell0-2" name="cell0-2" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell0-3">費用 × 案4</label><textarea id="cell0-3" name="cell0-3" rows="2"></textarea></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="axis1">軸2</label><input id="axis1" name="axis1" value="必要な時間"></th>
+                <td><label class="sr-only" for="cell1-0">必要な時間 × 案1</label><textarea id="cell1-0" name="cell1-0" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell1-1">必要な時間 × 案2</label><textarea id="cell1-1" name="cell1-1" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell1-2">必要な時間 × 案3</label><textarea id="cell1-2" name="cell1-2" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell1-3">必要な時間 × 案4</label><textarea id="cell1-3" name="cell1-3" rows="2"></textarea></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="axis2">軸3</label><input id="axis2" name="axis2" value="効果"></th>
+                <td><label class="sr-only" for="cell2-0">効果 × 案1</label><textarea id="cell2-0" name="cell2-0" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell2-1">効果 × 案2</label><textarea id="cell2-1" name="cell2-1" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell2-2">効果 × 案3</label><textarea id="cell2-2" name="cell2-2" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell2-3">効果 × 案4</label><textarea id="cell2-3" name="cell2-3" rows="2"></textarea></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="axis3">軸4</label><input id="axis3" name="axis3" value="リスク"></th>
+                <td><label class="sr-only" for="cell3-0">リスク × 案1</label><textarea id="cell3-0" name="cell3-0" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell3-1">リスク × 案2</label><textarea id="cell3-1" name="cell3-1" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell3-2">リスク × 案3</label><textarea id="cell3-2" name="cell3-2" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell3-3">リスク × 案4</label><textarea id="cell3-3" name="cell3-3" rows="2"></textarea></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="axis4">軸5</label><input id="axis4" name="axis4"></th>
+                <td><label class="sr-only" for="cell4-0">軸5 × 案1</label><textarea id="cell4-0" name="cell4-0" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell4-1">軸5 × 案2</label><textarea id="cell4-1" name="cell4-1" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell4-2">軸5 × 案3</label><textarea id="cell4-2" name="cell4-2" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell4-3">軸5 × 案4</label><textarea id="cell4-3" name="cell4-3" rows="2"></textarea></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="axis5">軸6</label><input id="axis5" name="axis5"></th>
+                <td><label class="sr-only" for="cell5-0">軸6 × 案1</label><textarea id="cell5-0" name="cell5-0" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell5-1">軸6 × 案2</label><textarea id="cell5-1" name="cell5-1" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell5-2">軸6 × 案3</label><textarea id="cell5-2" name="cell5-2" rows="2"></textarea></td>
+                <td><label class="sr-only" for="cell5-3">軸6 × 案4</label><textarea id="cell5-3" name="cell5-3" rows="2"></textarea></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. 推奨と決定理由</legend>
+        <div class="form-grid">
+          <label for="recommendation">推奨案
+            <textarea id="recommendation" name="recommendation" rows="3"></textarea>
+          </label>
+          <label for="recommendationReason">推奨理由
+            <textarea id="recommendationReason" name="recommendationReason" rows="3"></textarea>
+          </label>
+          <label for="alternative">代替案
+            <textarea id="alternative" name="alternative" rows="3"></textarea>
+          </label>
+          <label for="alternativeReason">代替案の長所・短所
+            <textarea id="alternativeReason" name="alternativeReason" rows="3"></textarea>
+          </label>
+          <label for="rejected">見送り案
+            <textarea id="rejected" name="rejected" rows="3"></textarea>
+          </label>
+          <label for="rejectedReason">見送る理由
+            <textarea id="rejectedReason" name="rejectedReason" rows="3"></textarea>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. 費用・やらない場合</legend>
+        <label for="cost">費用
+          <textarea id="cost" name="cost" rows="3" placeholder="初期費用、継続費用、解約条件、必要な作業時間"></textarea>
+        </label>
+        <label for="noAction">やらない場合
+          <textarea id="noAction" name="noAction" rows="3"></textarea>
+        </label>
+        <label for="risk">主なリスクと軽減策
+          <textarea id="risk" name="risk" rows="3"></textarea>
+        </label>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" id="download-button">HTML をダウンロード</button>
+        <button type="button" id="print-button" class="secondary">印刷</button>
+        <button type="button" id="clear-button" class="quiet">下書きを消去</button>
+        <span id="save-status" class="status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section class="preview-panel" aria-labelledby="preview-title">
+      <h2 id="preview-title">プレビュー</h2>
+      <iframe id="preview" title="生成された稟議書のプレビュー"></iframe>
+    </section>
+  </main>
+</body>
+</html>
